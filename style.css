@@ -1,0 +1,186 @@
+/* style.css — adaptive "mobile-first" styles */
+@font-face {
+  font-family: 'Zomzi';
+  src: url('assets/fonts/Zomzi.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* fluid scaling base: change --scale to tune global size */
+:root{
+  --scale: 1;
+  --max-ui-width: 920px;
+  --decor-width-side: clamp(80px, 10vw, 140px);
+  --decor-height-top: clamp(100px, 10vw, 180px);
+  --logo-base: clamp(220px, 30vw, 480px); /* logo grows on larger screens */
+  --title-size: clamp(40px, 6.5vw, 90px);
+  --input-width: clamp(280px, 62vw, 480px);
+  --input-font: clamp(20px, 4.5vw, 34px);
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Zomzi', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: url("assets/img/bg.jpg") center/cover no-repeat fixed;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* Decorations (repeat) */
+.decor{
+  position:fixed;
+  z-index:1;
+  pointer-events:none;
+  background-repeat:repeat;
+  background-position:center;
+}
+
+/* top */
+.decor.top{
+  top:0; left:0; right:0;
+  height:var(--decor-height-top);
+  background-image: url("assets/img/top-berries.png");
+  background-repeat: repeat-x;
+  background-size: auto var(--decor-height-top);
+}
+
+/* bottom */
+.decor.bottom{
+  bottom:0; left:0; right:0;
+  height:var(--decor-height-top);
+  background-image: url("assets/img/niznie-berries.png");
+  background-repeat: repeat-x;
+  background-size: auto var(--decor-height-top);
+}
+
+/* left/right columns */
+.decor.left{
+  top:0; left:0; bottom:0;
+  width:var(--decor-width-side);
+  background-image: url("assets/img/side-berries-left.png");
+  background-repeat: repeat-y;
+  background-size: var(--decor-width-side) auto;
+}
+.decor.right{
+  top:0; right:0; bottom:0;
+  width:var(--decor-width-side);
+  background-image: url("assets/img/side-berries-right.png");
+  background-repeat: repeat-y;
+  background-size: var(--decor-width-side) auto;
+}
+
+/* Main container */
+.page{
+  position:relative;
+  z-index:10;
+  max-width:var(--max-ui-width);
+  margin:0 auto;
+  padding: calc(var(--decor-height-top) + 10px) 20px 80px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Logo */
+.logo{
+  width:var(--logo-base);
+  max-width:80%;
+  height:auto;
+  display:block;
+  margin:0 auto;
+}
+.title{
+  margin-top:-16px;
+  font-size:var(--title-size);
+  line-height:0.95;
+  color:#000;
+  text-shadow:4px 4px 0 rgba(255,29,29,1);
+  -webkit-text-stroke:0.4px rgba(0,0,0,0.5);
+}
+
+/* optional subtitle */
+.sub{
+  margin:6px 0 0;
+  color:#333;
+  font-size:clamp(12px,2.6vw,18px);
+}
+
+/* Forms */
+.form-block{ margin-top:18px; width:100%; display:flex; flex-direction:column; align-items:center; gap:12px; }
+
+/* Input & button wrappers */
+.input-wrap, .button-wrap{
+  position:relative;
+  width:var(--input-width);
+  max-width:calc(100% - 40px);
+  margin:0 auto;
+  display:block;
+}
+
+/* image backgrounds */
+.input-bg, .btn-bg{
+  width:100%;
+  display:block;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+/* input & buttons placed above the images */
+.input-wrap input, .button-wrap button{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:72%;
+  border:none;
+  outline:none;
+  background:transparent;
+  font-family:'Zomzi';
+  font-size:var(--input-font);
+  color:#fff;
+  text-align:center;
+  padding:6px 8px;
+}
+
+/* buttons behave slightly different */
+.button-wrap button{
+  cursor:pointer;
+  background:transparent;
+  font-weight:800;
+  letter-spacing:0.3px;
+  transition:transform .12s ease;
+}
+
+/* small hover/tap effect */
+.button-wrap button:active,
+.button-wrap button:hover{ transform:translate(-50%,-50%) scale(1.03); }
+
+/* shake on error */
+.shake{ animation:shakeAnim .42s; }
+@keyframes shakeAnim{
+  0%{ transform: translate(-50%,-50%) translateX(-6px) }
+  25%{ transform: translate(-50%,-50%) translateX(6px) }
+  50%{ transform: translate(-50%,-50%) translateX(-4px) }
+  75%{ transform: translate(-50%,-50%) translateX(4px) }
+  100%{ transform: translate(-50%,-50%) translateX(0) }
+}
+
+/* Accessibility: increase touch targets on mobile */
+@media (hover:none) and (pointer:coarse) {
+  .button-wrap button, .input-wrap input { padding:12px 10px; }
+}
+
+/* Responsive tweaks for very large screens */
+@media (min-width:1400px){
+  :root{
+    --logo-base: 520px;
+    --decor-width-side: 160px;
+    --decor-height-top: 220px;
+    --input-width: 560px;
+  }
+}

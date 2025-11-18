@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Клюкваграм — Вход</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css" media="(max-width:900px)">
+  <script src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <div class="decor top" aria-hidden="true"></div>
+  <div class="decor bottom" aria-hidden="true"></div>
+  <div class="decor left" aria-hidden="true"></div>
+  <div class="decor right" aria-hidden="true"></div>
+
+  <main class="page" id="page-login" data-page="login">
+
+    <header class="logo-block">
+      <img class="logo" src="assets/img/logo.png" alt="logo">
+      <h1 class="title">Клюкваграм</h1>
+      <p class="sub">Смотри видео вместе с друзьями</p>
+    </header>
+
+    <section class="form-block">
+
+      <div class="input-wrap">
+        <img src="assets/img/klvkva_pod_danimi.png" class="input-bg" alt="">
+        <input id="login" type="text" placeholder="Введите логин" autocapitalize="off" />
+      </div>
+
+      <div class="input-wrap">
+        <img src="assets/img/password.png" class="input-bg" alt="">
+        <input id="password" type="password" placeholder="Введите пароль" />
+      </div>
+
+      <div class="button-wrap">
+        <img src="assets/img/vxod_register.png" class="btn-bg" alt="">
+        <button id="btn-login" class="action-btn">Вход</button>
+      </div>
+
+      <div class="button-wrap">
+        <img src="assets/img/no_acc_or_have_acc.png" class="btn-bg" alt="">
+        <button id="btn-go-register" class="action-btn">Нет аккаунта? Регистрация</button>
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

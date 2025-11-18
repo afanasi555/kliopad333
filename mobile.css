@@ -1,0 +1,24 @@
+/* mobile.css — tweaks for small screens (mobile-first) */
+@media (max-width:900px){
+
+  :root{
+    --decor-width-side: 72px;
+    --decor-height-top: 120px;
+    --logo-base: 260px;
+    --title-size: 46px;
+    --input-width: 300px;
+    --input-font: 20px;
+  }
+
+  .page{ padding-top: calc(var(--decor-height-top) + 6px); }
+
+  .logo{ width:var(--logo-base); }
+
+  .input-wrap, .button-wrap{ width:var(--input-width); }
+
+  .title{ font-size:var(--title-size); }
+
+  /* ensure side decor not overlapping important content too much */
+  .decor.left, .decor.right{ opacity:0.95; }
+
+}
